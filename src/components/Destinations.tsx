@@ -192,14 +192,17 @@ export function Destinations({ onSelect }: DestinationsProps) {
             </div>
             <div className="mt-7 flex flex-wrap gap-2.5">
               {moreGems.map((gem) => (
-                <span
-                  key={gem.name}
-                  className="inline-flex items-center gap-2 rounded-full border border-forest-900/10 bg-forest-50/70 px-4 py-2 text-sm text-forest-800"
+                <button
+                  key={gem.id}
+                  type="button"
+                  onClick={() => onSelect(gem)}
+                  className="group inline-flex items-center gap-2 rounded-full border border-forest-900/10 bg-forest-50/70 px-4 py-2 text-sm text-forest-800 transition-colors hover:border-forest-500 hover:bg-white"
                 >
                   <MapPinIcon className="h-3.5 w-3.5 text-gold-600" />
                   <span className="font-semibold">{gem.name}</span>
                   <span className="text-forest-900/45">· {gem.location}</span>
-                </span>
+                  <ArrowRightIcon className="h-3.5 w-3.5 text-forest-900/40 transition-transform group-hover:translate-x-0.5 group-hover:text-forest-600" />
+                </button>
               ))}
             </div>
           </div>
