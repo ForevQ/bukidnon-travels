@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-forest-50: #f1f7f3;
+  --color-forest-100: #ddeee3;
+  --color-forest-200: #bcdccb;
+  --color-forest-300: #8fc2a6;
+  --color-forest-400: #5da27d;
+  --color-forest-500: #3a8560;
+  --color-forest-600: #286a4b;
+  --color-forest-700: #1f543d;
+  --color-forest-800: #193f31;
+  --color-forest-900: #0d2c22;
+  --color-forest-950: #071a14;
+
+  --color-sand-50: #fbf8f1;
+  --color-sand-100: #f4eddd;
+  --color-sand-200: #e8d9b8;
+
+  --color-gold-400: #e0b354;
+  --color-gold-500: #c9962e;
+  --color-gold-600: #a97820;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-sand-50);
+  color: #1c2b25;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-gold-400);
+  color: var(--color-forest-950);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-gradient {
+  background: linear-gradient(
+    180deg,
+    rgba(4, 20, 15, 0.62) 0%,
+    rgba(4, 20, 15, 0.32) 42%,
+    rgba(4, 20, 15, 0.78) 100%
+  );
+}
+
+.card-image {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .card-image {
+  transform: scale(1.06);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes bounce-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+.animate-bounce-slow {
+  animation: bounce-slow 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .animate-bounce-slow { animation: none; }
+}
