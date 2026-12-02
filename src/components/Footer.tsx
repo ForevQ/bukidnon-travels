@@ -167,6 +167,11 @@ export function Footer() {
             travel photographers. Images are used for editorial travel promotion; copyright and
             Creative Commons licenses remain with their respective owners. Select a file below
             to view its author and license. The Miabo Cave photos were supplied by the site owner.
+            The “More Bukidnon gems” photos — Limunsudan Falls, Kiokong Wall, Tagolwanen mats,
+            Ultra Winds, Mount Capistrano, Greek Hills, Hobbit Houses, Nasuli Spring, Kibalabag
+            Falls, Sagumata &amp; Kimatahay Falls, Overview Park, and Kumaykay River Farm — are
+            used for editorial illustration, credited to their respective photographers and
+            travel-media sources.
           </p>
           <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
             {credits.map((credit) => (
@@ -180,6 +185,46 @@ export function Footer() {
                 {credit.label}
               </a>
             ))}
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Limunsudan_Falls.jpg"
+              target="_blank"
+              rel="noreferrer"
+              className="text-xs text-gold-400/80 underline-offset-4 transition-colors hover:text-gold-400 hover:underline"
+            >
+              Limunsudan Falls
+            </a>
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Kiokong_Wall.jpg"
+              target="_blank"
+              rel="noreferrer"
+              className="text-xs text-gold-400/80 underline-offset-4 transition-colors hover:text-gold-400 hover:underline"
+            >
+              Kiokong Wall
+            </a>
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Ikam_Marife_Ganahon_Malaybalay_Higaonon_Manobo_matsA.jpg"
+              target="_blank"
+              rel="noreferrer"
+              className="text-xs text-gold-400/80 underline-offset-4 transition-colors hover:text-gold-400 hover:underline"
+            >
+              Tagolwanen mats
+            </a>
+            <a
+              href="https://commons.wikimedia.org/wiki/File:UltraWindsResort.jpg"
+              target="_blank"
+              rel="noreferrer"
+              className="text-xs text-gold-400/80 underline-offset-4 transition-colors hover:text-gold-400 hover:underline"
+            >
+              Ultra Winds
+            </a>
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Mt._Capistrano.JPG"
+              target="_blank"
+              rel="noreferrer"
+              className="text-xs text-gold-400/80 underline-offset-4 transition-colors hover:text-gold-400 hover:underline"
+            >
+              Mount Capistrano
+            </a>
           </div>
         </details>
 
