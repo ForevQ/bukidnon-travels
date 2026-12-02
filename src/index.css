@@ -50,14 +50,16 @@ body {
   text-wrap: balance;
 }
 
-.reveal {
+/* Scoped to .js (set by a script in index.html) so the content stays visible
+   when JavaScript is unavailable, including for crawlers that do not run it. */
+.js .reveal {
   opacity: 0;
   transform: translateY(28px);
   transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
-.reveal-visible {
+.js .reveal-visible {
   opacity: 1;
   transform: translateY(0);
 }
