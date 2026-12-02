@@ -1,6 +1,7 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import type { Destination } from "../data/destinations";
+import { cn } from "../utils/cn";
 import {
   CheckIcon,
   ClockIcon,
@@ -16,9 +17,19 @@ interface DestinationModalProps {
 }
 
 export function DestinationModal({ destination, onClose }: DestinationModalProps) {
+  const [activePhoto, setActivePhoto] = useState(0);
+  const photos = [
+    { src: destination.image, alt: destination.imageAlt ?? destination.name },
+    ...(destination.gallery ?? []),
+  ];
+  const photo = photos[activePhoto] ?? photos[0];
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
+      if (photos.length < 2) return;
+      if (e.key === "ArrowRight") setActivePhoto((i) => (i + 1) % photos.length);
+      if (e.key === "ArrowLeft") setActivePhoto((i) => (i - 1 + photos.length) % photos.length);
     };
     document.addEventListener("keydown", onKey);
     const previous = document.body.style.overflow;
@@ -27,7 +38,7 @@ export function DestinationModal({ destination, onClose }: DestinationModalProps
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = previous;
     };
-  }, [onClose]);
+  }, [onClose, photos.length]);
 
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
     `${destination.name}, ${destination.location}, Bukidnon, Philippines`
@@ -58,9 +69,10 @@ export function DestinationModal({ destination, onClose }: DestinationModalProps
 
         <div className="relative h-64 shrink-0 sm:h-80">
           <img
-            src={destination.image}
-            alt={destination.name}
+            src={photo.src}
+            alt={photo.alt}
             className="h-full w-full object-cover"
+            style={{ objectPosition: activePhoto === 0 ? destination.imagePosition : undefined }}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-forest-950/80 via-forest-950/10 to-transparent" />
           <div className="absolute bottom-5 left-6 right-6">
@@ -76,6 +88,32 @@ export function DestinationModal({ destination, onClose }: DestinationModalProps
             </p>
           </div>
         </div>
+
+        {photos.length > 1 && (
+          <div
+            className="no-scrollbar flex shrink-0 gap-2 overflow-x-auto px-6 py-3 sm:px-8"
+            role="group"
+            aria-label={`${destination.name} photos`}
+          >
+            {photos.map((item, i) => (
+              <button
+                key={item.src}
+                type="button"
+                onClick={() => setActivePhoto(i)}
+                aria-label={`Show photo ${i + 1} of ${photos.length}`}
+                aria-pressed={i === activePhoto}
+                className={cn(
+                  "h-14 w-14 shrink-0 overflow-hidden rounded-xl transition-opacity sm:h-16 sm:w-16",
+                  i === activePhoto
+                    ? "ring-2 ring-forest-800 ring-offset-2 ring-offset-sand-50"
+                    : "opacity-60 hover:opacity-100"
+                )}
+              >
+                <img src={item.src} alt="" className="h-full w-full object-cover" loading="lazy" />
+              </button>
+            ))}
+          </div>
+        )}
 
         <div className="overflow-y-auto p-6 sm:p-8">
           <p className="text-base leading-relaxed text-forest-900/75">

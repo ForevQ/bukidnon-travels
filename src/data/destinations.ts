@@ -12,6 +12,12 @@ export interface Destination {
   location: string;
   category: Category;
   image: string;
+  /** Replaces the place name as the image's alt text when the image needs a description. */
+  imageAlt?: string;
+  /** CSS object-position for the cover image, where the default centre crop cuts the subject. */
+  imagePosition?: string;
+  /** Extra photos shown in the details view; the cover image is always shown first. */
+  gallery?: { src: string; alt: string }[];
   tagline: string;
   description: string;
   highlights: string[];
@@ -360,6 +366,48 @@ export const destinations: Destination[] = [
     ],
     bestTime: "Morning to early afternoon for clearer views",
     idealFor: "Photographers and road trippers",
+  },
+  {
+    id: "miabo-cave",
+    name: "Miabo Cave",
+    location: "New Kidapawan, Kibawe",
+    category: "Adventure",
+    image: "/images/miabo-cave.jpg",
+    imageAlt:
+      "Aerial view of the Miabo Cave pools in Kibawe, Bukidnon, with water falling from the cave mouth into the upper pool",
+    imagePosition: "50% 20%",
+    gallery: [
+      {
+        src: "/images/miabo-cave-2.jpg",
+        alt: "The two turquoise pools at Miabo Cave seen from above, ringed by rock ledges and forest",
+      },
+      {
+        src: "/images/miabo-cave-3.jpg",
+        alt: "Water cascading over the mossy stone wall of a pool at Miabo Cave, under a shade net",
+      },
+      {
+        src: "/images/miabo-cave-4.jpg",
+        alt: "Clear, still water in one of the pools at Miabo Cave, with a tree at the edge and shade netting above",
+      },
+      {
+        src: "/images/miabo-cave-5.jpg",
+        alt: "The main pool at Miabo Cave, with a small waterfall spilling into it from a rock ledge",
+      },
+      {
+        src: "/images/miabo-cave-6.jpg",
+        alt: "The pool at Miabo Cave seen through the trees from the path",
+      },
+    ],
+    tagline: "A waterfall inside a five-layered cave, with cold pools at its mouth.",
+    description:
+      "Miabo Cave (also spelled Miyabo) sits in Sitio Kisulop, Barangay New Kidapawan, in the southern Bukidnon town of Kibawe. Water flows out of a small cave in the rock face and spills down a series of ledges — locals say the name comes from the Bisaya word 'miyabo,' meaning 'to pour into.' The site opened to the public in July 2020 as Kibawe's first eco-tourism spot and is now known as the Miabo Cave and Refreshment Pool. The cave interior is off-limits, but its cold, clear water fills a set of swimming pools at the cave mouth, with cottages, a small store, and a fishpond beside them. Entrance was PHP 15 for adults and PHP 10 for children, seniors, and PWDs as of March 2024.",
+    highlights: [
+      "Waterfall cascading through a five-layered cave",
+      "Cold swimming pools at the cave mouth",
+      "Cottages, fishing pond, and free parking",
+    ],
+    bestTime: "Year-round; mornings are quieter than midday",
+    idealFor: "Families, swimmers, and casual explorers",
   },
 ];
 

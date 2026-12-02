@@ -115,7 +115,7 @@ export function Destinations({ onSelect }: DestinationsProps) {
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <img
                       src={destination.image}
-                      alt={destination.name}
+                      alt={destination.imageAlt ?? destination.name}
                       className="card-image h-full w-full object-cover"
                       loading="lazy"
                     />
