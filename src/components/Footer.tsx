@@ -166,7 +166,7 @@ export function Footer() {
             Destination photography comes from Wikimedia Commons contributors and independent
             travel photographers. Images are used for editorial travel promotion; copyright and
             Creative Commons licenses remain with their respective owners. Select a file below
-            to view its author and license.
+            to view its author and license. The Miabo Cave photos were supplied by the site owner.
           </p>
           <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
             {credits.map((credit) => (
